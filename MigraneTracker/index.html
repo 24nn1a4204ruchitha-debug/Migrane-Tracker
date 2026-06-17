@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Migraine Intelligence Platform</title>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Aurora Background -->
+    <div class="aurora-bg"></div>
+    <div class="stars-layer"></div>
+
+    <!-- Authentication Screen -->
+    <section id="authScreen" class="auth-screen">
+
+        <div class="glass-card auth-card">
+
+            <div class="logo-area">
+                <h1>Migraine Intelligence</h1>
+                <p>Advanced Migraine Tracking & Prediction</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="loginTab">
+                    Login
+                </button>
+
+                <button class="tab-btn" id="registerTab">
+                    Register
+                </button>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter email"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Password"
+                    />
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Sign In
+                </button>
+
+            </form>
+
+            <form id="registerForm" class="hidden">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Your name"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Email"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Password"
+                    />
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Main Application -->
+    <div id="appContainer" class="app-container hidden">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar glass-card">
+
+            <div class="sidebar-header">
+
+                <h2>Migraine IQ</h2>
+
+                <p id="welcomeUser">
+                    Welcome
+                </p>
+
+            </div>
+
+            <nav>
+
+                <button class="nav-btn active" data-page="dashboard">
+                    Dashboard
+                </button>
+
+                <button class="nav-btn" data-page="episode">
+                    New Episode
+                </button>
+
+                <button class="nav-btn" data-page="calendar">
+                    Calendar
+                </button>
+
+                <button class="nav-btn" data-page="analytics">
+                    Analytics
+                </button>
+
+                <button class="nav-btn" data-page="medications">
+                    Medications
+                </button>
+
+                <button class="nav-btn" data-page="prediction">
+                    Prediction
+                </button>
+
+                <button class="nav-btn" data-page="doctor">
+                    Doctor Report
+                </button>
+
+                <button class="nav-btn" data-page="settings">
+                    Settings
+                </button>
+
+            </nav>
+
+            <button id="logoutBtn" class="danger-btn">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Dashboard -->
+
+            <section
+                id="dashboardPage"
+                class="page active-page"
+            >
+
+                <h1>Dashboard</h1>
+
+                <div class="stats-grid">
+
+                    <div class="glass-card stat-card">
+                        <h3>Risk Score</h3>
+                        <span id="riskScore">0%</span>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <h3>Last Episode</h3>
+                        <span id="lastEpisode">
+                            No Data
+                        </span>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <h3>This Month</h3>
+                        <span id="monthEpisodes">
+                            0
+                        </span>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <h3>Average Duration</h3>
+                        <span id="avgDuration">
+                            0h
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="glass-card">
+                        <h2>Quick Actions</h2>
+
+                        <button
+                            id="startEpisodeBtn"
+                            class="primary-btn"
+                        >
+                            Start Episode
+                        </button>
+
+                        <button
+                            id="endEpisodeBtn"
+                            class="secondary-btn"
+                        >
+                            End Episode
+                        </button>
+
+                    </div>
+
+                    <div class="glass-card">
+
+                        <h2>Safety Status</h2>
+
+                        <div id="safetyStatus">
+                            Monitoring
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- New Episode -->
+
+            <section
+                id="episodePage"
+                class="page"
+            >
+
+                <h1>Track Migraine Episode</h1>
+
+                <form id="episodeForm">
+
+                    <div class="glass-card">
+
+                        <h2>Episode Details</h2>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Episode Start</label>
+                                <input
+                                    type="datetime-local"
+                                    id="episodeStart"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Episode End</label>
+                                <input
+                                    type="datetime-local"
+                                    id="episodeEnd"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pain Severity</label>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="10"
+                                    id="painSeverity"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Migraine Type</label>
+
+                                <select id="migraineType">
+
+                                    <option>
+                                        With Aura
+                                    </option>
+
+                                    <option>
+                                        Without Aura
+                                    </option>
+
+                                    <option>
+                                        Vestibular
+                                    </option>
+
+                                    <option>
+                                        Menstrual
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Pain Location -->
+
+                    <div class="glass-card">
+
+                        <h2>Pain Location</h2>
+
+                        <div class="checkbox-grid">
+
+                            <label>
+                                <input type="checkbox" value="Left Temple">
+                                Left Temple
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Right Temple">
+                                Right Temple
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Behind Left Eye">
+                                Behind Left Eye
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Behind Right Eye">
+                                Behind Right Eye
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Forehead">
+                                Forehead
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Back Head">
+                                Back Head
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Neck">
+                                Neck
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Jaw">
+                                Jaw
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Triggers -->
+
+                    <div class="glass-card">
+
+                        <h2>Triggers</h2>
+
+                        <div class="checkbox-grid">
+
+                            <label>
+                                <input type="checkbox" value="Stress">
+                                Stress
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Poor Sleep">
+                                Poor Sleep
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Coffee">
+                                Coffee
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Skipped Meal">
+                                Skipped Meal
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Bright Light">
+                                Bright Light
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="Screen Time">
+                                Screen Time
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Lifestyle -->
+
+                    <div class="glass-card">
+
+                        <h2>Lifestyle</h2>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Sleep Hours</label>
+                                <input type="number" id="sleepHours">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Stress Score</label>
+                                <input type="number" id="stressScore">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Water Intake (L)</label>
+                                <input type="number" id="waterIntake">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Screen Time (Hours)</label>
+                                <input type="number" id="screenTime">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Medication -->
+
+                    <div class="glass-card">
+
+                        <h2>Medication</h2>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Medicine</label>
+                                <input
+                                    type="text"
+                                    id="medicineName"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Dose</label>
+                                <input
+                                    type="text"
+                                    id="medicineDose"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Relief</label>
+
+                                <select id="medicineRelief">
+
+                                    <option>
+                                        No Relief
+                                    </option>
+
+                                    <option>
+                                        Partial Relief
+                                    </option>
+
+                                    <option>
+                                        Complete Relief
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Menstrual -->
+
+                    <div class="glass-card">
+
+                        <h2>Cycle Tracking</h2>
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="periodCycle"
+                            />
+
+                            Currently In Period Cycle
+
+                        </label>
+
+                    </div>
+
+                    <!-- Safety -->
+
+                    <div class="glass-card">
+
+                        <h2>Red Flag Symptoms</h2>
+
+                        <div class="checkbox-grid">
+
+                            <label>
+                                <input type="checkbox">
+                                Sudden Worst Headache
+                            </label>
+
+                            <label>
+                                <input type="checkbox">
+                                Vision Loss
+                            </label>
+
+                            <label>
+                                <input type="checkbox">
+                                Speech Difficulty
+                            </label>
+
+                            <label>
+                                <input type="checkbox">
+                                Weakness
+                            </label>
+
+                            <label>
+                                <input type="checkbox">
+                                Loss Of Consciousness
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="primary-btn large-btn"
+                    >
+                        Save Episode
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Calendar -->
+
+            <section
+                id="calendarPage"
+                class="page"
+            >
+
+                <h1>Calendar</h1>
+
+                <div class="glass-card">
+
+                    <div id="calendarContainer"></div>
+
+                </div>
+
+            </section>
+
+            <!-- Analytics -->
+
+            <section
+                id="analyticsPage"
+                class="page"
+            >
+
+                <h1>Analytics</h1>
+
+                <div class="analytics-grid">
+
+                    <div class="glass-card">
+                        <h3>Episode Trends</h3>
+                        <canvas id="episodeChart"></canvas>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3>Trigger Analysis</h3>
+                        <canvas id="triggerChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Medications -->
+
+            <section
+                id="medicationsPage"
+                class="page"
+            >
+
+                <h1>Medication History</h1>
+
+                <div
+                    id="medicationList"
+                    class="glass-card"
+                >
+                </div>
+
+            </section>
+
+            <!-- Prediction -->
+
+            <section
+                id="predictionPage"
+                class="page"
+            >
+
+                <h1>Prediction Center</h1>
+
+                <div class="glass-card">
+
+                    <h2>
+                        Predicted Migraine Risk
+                    </h2>
+
+                    <div id="predictionScore">
+                        0%
+                    </div>
+
+                    <div id="predictionReasons">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Doctor Report -->
+
+            <section
+                id="doctorPage"
+                class="page"
+            >
+
+                <h1>Doctor Report</h1>
+
+                <div class="glass-card">
+
+                    <button
+                        id="generateReportBtn"
+                        class="primary-btn"
+                    >
+                        Generate Report
+                    </button>
+
+                    <div id="doctorReportOutput">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Settings -->
+
+            <section
+                id="settingsPage"
+                class="page"
+            >
+
+                <h1>Settings</h1>
+
+                <div class="glass-card">
+
+                    <label>
+
+                        Full Name
+
+                        <input
+                            type="text"
+                            id="profileName"
+                        />
+
+                    </label>
+
+                    <label>
+
+                        Emergency Contact
+
+                        <input
+                            type="text"
+                            id="emergencyContact"
+                        />
+
+                    </label>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
